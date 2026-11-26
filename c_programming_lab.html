@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Programming Lab - Experiments 1 to 14</title>
+<style>
+:root{
+  --bg:#0b0f17; --panel:#121826; --panel2:#0f1420; --line:#232c3f; --text:#e6e9f0; --muted:#9aa4b8;
+  --accent:#6ea8ff; --accent2:#4ade80; --codebg:#0a0d14;
+  --c-com:#6b7a90; --c-pre:#c792ea; --c-str:#a5e075; --c-kw:#ff7b72; --c-num:#f2cc60; --c-fn:#79c0ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,15,23,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line)}
+nav ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;max-width:1000px;
+  scrollbar-width:thin}
+nav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;background:var(--panel)}
+nav a:hover{color:var(--text);border-color:var(--accent)}
+nav a.active{color:#08101f;background:var(--accent);border-color:var(--accent)}
+main{max-width:1000px;margin:0 auto;padding:8px 16px 80px}
+section.exp{scroll-margin-top:64px;padding-top:40px}
+.exp-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.exp-head .no{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.exp-head h2{margin:0;font-size:26px;line-height:1.25}
+h3.label{margin:22px 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.theory p{margin:0 0 8px}
+.important{margin-top:14px;padding:12px 16px;background:var(--panel2);border:1px solid var(--line);
+  border-left:3px solid var(--accent2);border-radius:8px}
+.important .tag{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:6px}
+.important p{margin:6px 0}
+.prog{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.prog h4{margin:0;padding:10px 16px;font-size:16px;border-bottom:1px solid var(--line);background:#161d2e}
+.prog .stmt{padding:12px 16px 4px}
+.prog .stmt b{color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block}
+.prog .stmt span{display:block;margin-top:2px}
+pre{margin:0;overflow-x:auto;background:var(--codebg);
+  font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.prog pre{padding:14px 16px;margin-top:10px;border-top:1px solid var(--line)}
+pre.mini{padding:10px 14px;margin:8px 0;border:1px solid var(--line);border-radius:6px;font-size:13.5px}
+code{font:inherit;color:#d6deeb}
+.com{color:var(--c-com);font-style:italic}.pre{color:var(--c-pre)}.str{color:var(--c-str)}
+.kw{color:var(--c-kw)}.num{color:var(--c-num)}.fn{color:var(--c-fn)}
+.scroll{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 12px;border:1px solid var(--line)}
+th{background:#161d2e;color:var(--text)}
+td{color:#cdd3e0}
+@media (max-width:600px){.exp-head h2{font-size:21px}pre{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><ul><li><a href="#exp1" title="Introduction to C Programming">Exp 1</a></li><li><a href="#exp2" title="To study Decision-making programming using C">Exp 2</a></li><li><a href="#exp3" title="To study Looping statement in C">Exp 3</a></li><li><a href="#exp4" title="One-Dimensional Arrays in C">Exp 4</a></li><li><a href="#exp5" title="Two-Dimensional Arrays">Exp 5</a></li><li><a href="#exp6" title="Strings and String Operations">Exp 6</a></li><li><a href="#exp7" title="User Defined Functions in C">Exp 7</a></li><li><a href="#exp8" title="Parameter Passing in Functions in C">Exp 8</a></li><li><a href="#exp9" title="Recursion in C">Exp 9</a></li><li><a href="#exp10" title="Storage Classes in C (static and register)">Exp 10</a></li><li><a href="#exp11" title="Pointers in C">Exp 11</a></li><li><a href="#exp12" title="Static and Dynamic Memory Allocation">Exp 12</a></li><li><a href="#exp13" title="Structures and Structure Pointers">Exp 13</a></li><li><a href="#exp14" title="File Handling in C">Exp 14</a></li></ul></nav>
+<main>
+<section class="exp" id="exp1"><div class="exp-head"><span class="no">Experiment 1</span><h2>Introduction to C Programming</h2></div><h3 class="label">Theory</h3><div class="theory"><p>C is a general-purpose, procedural programming language used for system programming, embedded systems, application development and problem solving. A C program is written using variables, constants, operators, functions, statements and control structures.</p></div><div class="important"><span class="tag">Important</span><p>Problem 1 to 5 are the algorithm and flowchart problems; the code below is the C program for each. The last program is the basic C program (comments, printf, scanf).</p></div><article class="prog"><h4>Problem 1: Simple Interest</h4><div class="stmt"><b>Problem Statement</b><span>Accept P, R, T. Compute SI = (P*R*T)/100.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">float</span> P, R, T, SI;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter P, R and T: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%f %f %f&quot;</span>, &amp;P, &amp;R, &amp;T);
+
+    SI = (P * R * T) / <span class="num">100</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;SI = %f&quot;</span>, SI);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 2: Average of Three Numbers</h4><div class="stmt"><b>Problem Statement</b><span>Accept three numbers and calculate average.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">float</span> A, B, C, Avg;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter three numbers: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%f %f %f&quot;</span>, &amp;A, &amp;B, &amp;C);
+
+    Avg = (A + B + C) / <span class="num">3</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Average = %f&quot;</span>, Avg);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 3: Gross Salary</h4><div class="stmt"><b>Problem Statement</b><span>HRA = 20% Basic, DA = 10% Basic, Gross = Basic + HRA + DA.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">float</span> Basic, HRA, DA, Gross;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter Basic salary: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%f&quot;</span>, &amp;Basic);
+
+    HRA = <span class="num">0.2</span> * Basic;
+    DA = <span class="num">0.1</span> * Basic;
+    Gross = Basic + HRA + DA;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Gross Salary = %f&quot;</span>, Gross);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 4: Even or Odd</h4><div class="stmt"><b>Problem Statement</b><span>Check n%2==0.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="kw">if</span> (n % <span class="num">2</span> == <span class="num">0</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;Even&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;Odd&quot;</span>);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 5: Largest of Three Numbers</h4><div class="stmt"><b>Problem Statement</b><span>Find largest among three numbers.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a, b, c, largest;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter three numbers: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %d %d&quot;</span>, &amp;a, &amp;b, &amp;c);
+
+    largest = a;
+    <span class="kw">if</span> (b &gt; largest)
+        largest = b;
+    <span class="kw">if</span> (c &gt; largest)
+        largest = c;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Largest = %d&quot;</span>, largest);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Basic C Program (Operators and Input/Output)</h4><div class="stmt"><b>Problem Statement</b><span>Write C programs to understand different operators, input output operations.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="com">/* This is a multi-line comment */</span>
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="com">// Single-line comment</span>
+    <span class="kw">int</span> age;
+    <span class="fn">printf</span>(<span class="str">&quot;Enter your age: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;age);
+    <span class="fn">printf</span>(<span class="str">&quot;Age = %d&quot;</span>, age);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp2"><div class="exp-head"><span class="no">Experiment 2</span><h2>To study Decision-making programming using C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>Decision-making statements control the flow of a program based on conditions: the program chooses different actions depending on whether a condition is true or false. The if-else statement is used when there are two choices; the else-if ladder is used when multiple conditions need to be checked.</p></div><div class="important"><span class="tag">Important</span><div class="scroll"><table><thead><tr><th>Relational Operator</th><th>Meaning</th></tr></thead><tbody><tr><td>&gt;</td><td>Greater than</td></tr><tr><td>&lt;</td><td>Less than</td></tr><tr><td>&gt;=</td><td>Greater than or equal to</td></tr><tr><td>&lt;=</td><td>Less than or equal to</td></tr><tr><td>==</td><td>Equal to</td></tr><tr><td>!=</td><td>Not equal to</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Logical Operator</th><th>Meaning</th></tr></thead><tbody><tr><td>&amp;&amp;</td><td>Logical AND</td></tr><tr><td>||</td><td>Logical OR</td></tr><tr><td>!</td><td>Logical NOT</td></tr></tbody></table></div>
+<p>= assigns a value; == checks equality.</p></div><article class="prog"><h4>Problem 1: Compare Two Numbers</h4><div class="stmt"><b>Problem Statement</b><span>Write a program to compare two numbers entered by the user. Print which number is greater, or if both are equal.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> num1, num2;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter two numbers: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %d&quot;</span>, &amp;num1, &amp;num2);
+
+    <span class="kw">if</span> (num1 &gt; num2)
+        <span class="fn">printf</span>(<span class="str">&quot;num1 is greater&quot;</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (num2 &gt; num1)
+        <span class="fn">printf</span>(<span class="str">&quot;num2 is greater&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;Both numbers are equal&quot;</span>);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 2: Grade Calculation</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to calculate and display the grade of a student based on the marks obtained. Accept the marks of a student from the user. Grades: 90-100 A+, 80-89 A, 70-79 B, 60-69 C, 40-59 D, Below 40 F.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> marks;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter marks: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;marks);
+
+    <span class="kw">if</span> (marks &gt;= <span class="num">90</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;Grade A+&quot;</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (marks &gt;= <span class="num">80</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;Grade A&quot;</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (marks &gt;= <span class="num">70</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;Grade B&quot;</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (marks &gt;= <span class="num">60</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;Grade C&quot;</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (marks &gt;= <span class="num">40</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;Grade D&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;Grade F&quot;</span>);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 3: Leap Year</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to determine whether a given year is a leap year or not.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> year;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a year: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;year);
+
+    <span class="kw">if</span> (year % <span class="num">400</span> == <span class="num">0</span> || (year % <span class="num">4</span> == <span class="num">0</span> &amp;&amp; year % <span class="num">100</span> != <span class="num">0</span>))
+        <span class="fn">printf</span>(<span class="str">&quot;Leap Year&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;Not a Leap Year&quot;</span>);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp3"><div class="exp-head"><span class="no">Experiment 3</span><h2>To study Looping statement in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A loop repeats a block of code. The for loop is used when the number of iterations is known beforehand. The while loop is an entry-controlled loop: the condition is tested before the body runs, so the body never runs if the condition is false on the first check.</p></div><div class="important"><span class="tag">Important</span><p>for loop syntax:</p>
+<pre class="mini"><code>for(initialization; condition; update)
+{
+    // statements to be executed
+}</code></pre>
+<p>while loop syntax:</p>
+<pre class="mini"><code>while (condition)
+{
+    // statements to execute repeatedly
+}</code></pre>
+<p>switch-case syntax (multi-way decision; break exits the switch, default runs if no case matches):</p>
+<pre class="mini"><code>switch(expression)
+{
+    case constant1:
+        // statements
+        break;
+    case constant2:
+        // statements
+        break;
+    default:
+        // statements
+}</code></pre></div><article class="prog"><h4>Problem 1: Print Numbers from 1 to N (for loop)</h4><div class="stmt"><b>Problem Statement</b><span>Print Numbers from 1 to N.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> N, i;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter N: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;N);
+
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt;= N; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%d\n&quot;</span>, i);
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 2: Print Even Numbers from 1 to N (for loop)</h4><div class="stmt"><b>Problem Statement</b><span>Print Even Numbers from 1 to N.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> N, i;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter N: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;N);
+
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt;= N; i++)
+    {
+        <span class="kw">if</span> (i % <span class="num">2</span> == <span class="num">0</span>)
+            <span class="fn">printf</span>(<span class="str">&quot;%d\n&quot;</span>, i);
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 3: Sum of First N Natural Numbers (for loop)</h4><div class="stmt"><b>Problem Statement</b><span>Calculate the Sum of First N Natural Numbers.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> N, i, sum;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter N: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;N);
+
+    sum = <span class="num">0</span>;
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt;= N; i++)
+    {
+        sum = sum + i;
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Sum = %d&quot;</span>, sum);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 4: Count the Number of Digits in a Number (while loop)</h4><div class="stmt"><b>Problem Statement</b><span>Count the Number of Digits in a Number.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> num, count;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;num);
+
+    count = <span class="num">0</span>;
+    <span class="kw">while</span> (num != <span class="num">0</span>)
+    {
+        num = num / <span class="num">10</span>;
+        count++;
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Number of digits = %d&quot;</span>, count);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 5: Reverse a Number (while loop)</h4><div class="stmt"><b>Problem Statement</b><span>Reverse a Number.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> num, digit, reverse;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;num);
+
+    reverse = <span class="num">0</span>;
+    <span class="kw">while</span> (num != <span class="num">0</span>)
+    {
+        digit = num % <span class="num">10</span>;
+        reverse = reverse * <span class="num">10</span> + digit;
+        num = num / <span class="num">10</span>;
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Reversed number = %d&quot;</span>, reverse);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Problem 6: Check Whether a Number is a Palindrome (while loop)</h4><div class="stmt"><b>Problem Statement</b><span>Check Whether a Number is a Palindrome.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> num, original, digit, reverse;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;num);
+
+    original = num;
+    reverse = <span class="num">0</span>;
+    <span class="kw">while</span> (num != <span class="num">0</span>)
+    {
+        digit = num % <span class="num">10</span>;
+        reverse = reverse * <span class="num">10</span> + digit;
+        num = num / <span class="num">10</span>;
+    }
+
+    <span class="kw">if</span> (reverse == original)
+        <span class="fn">printf</span>(<span class="str">&quot;Palindrome Number&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;Not a Palindrome Number&quot;</span>);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp4"><div class="exp-head"><span class="no">Experiment 4</span><h2>One-Dimensional Arrays in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>An array is a collection of elements of the same data type stored in contiguous memory locations and accessed using an index. Indexing starts from 0, so for n elements the valid indices are 0 to n-1.</p></div><div class="important"><span class="tag">Important</span><p>Declaration: int a[100]; stores up to 100 integers.</p>
+<pre class="mini"><code>Array: 10   20   30   40   50
+Index:  0    1    2    3    4</code></pre></div><article class="prog"><h4>Program 1: Input and Display Array Elements</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to accept N elements into a one-dimensional array and display all the elements.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a[<span class="num">100</span>], n, i;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of elements: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter %d elements: &quot;</span>, n);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;a[i]);
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Array elements are: &quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, a[i]);
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Find Sum and Average of Array Elements</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to accept N elements in a one-dimensional array and calculate their sum and average.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a[<span class="num">100</span>], n, i;
+    <span class="kw">float</span> sum, average;
+
+    sum = <span class="num">0</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of elements: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter %d elements: &quot;</span>, n);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;a[i]);
+        sum = sum + a[i];
+    }
+
+    average = sum / n;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Sum = %f\n&quot;</span>, sum);
+    <span class="fn">printf</span>(<span class="str">&quot;Average = %f&quot;</span>, average);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 3: Find Maximum and Minimum Element</h4><div class="stmt"><b>Problem Statement</b><span>To write a C program to find the maximum and minimum elements in a one-dimensional array.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a[<span class="num">100</span>], n, i, max, min;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of elements: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter %d elements: &quot;</span>, n);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;a[i]);
+    }
+
+    max = a[<span class="num">0</span>];
+    min = a[<span class="num">0</span>];
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="kw">if</span> (a[i] &gt; max)
+            max = a[i];
+        <span class="kw">if</span> (a[i] &lt; min)
+            min = a[i];
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Maximum = %d\n&quot;</span>, max);
+    <span class="fn">printf</span>(<span class="str">&quot;Minimum = %d&quot;</span>, min);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp5"><div class="exp-head"><span class="no">Experiment 5</span><h2>Two-Dimensional Arrays</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A two-dimensional (2-D) array is a collection of elements of the same data type arranged in rows and columns, used to represent tables and matrices. Each element is accessed with two indices, A[i][j], where i is the row index and j is the column index. Indexing starts from 0.</p></div><div class="important"><span class="tag">Important</span><p>Syntax: data_type array_name[row_size][column_size];   Example: int A[3][4]; has 3 rows and 4 columns (3 x 4 = 12 elements).</p>
+<pre class="mini"><code>        Column
+         0   1   2
+       +---+---+---+
+Row 0  | 1 | 2 | 3 |
+       +---+---+---+
+Row 1  | 4 | 5 | 6 |
+       +---+---+---+
+Row 2  | 7 | 8 | 9 |
+       +---+---+---+
+
+A[0][0] = 1,  A[0][2] = 3,  A[1][1] = 5,  A[2][0] = 7,  A[2][2] = 9</code></pre></div><article class="prog"><h4>Program 1: Print 2-D Array in Tabular Format</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to read a two-dimensional array and display its elements in tabular format.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> A[<span class="num">10</span>][<span class="num">10</span>], r, c, i, j;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of rows and columns: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %d&quot;</span>, &amp;r, &amp;c);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter the elements:\n&quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; r; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; c; j++)
+        {
+            <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;A[i][j]);
+        }
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;The array is:\n&quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; r; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; c; j++)
+        {
+            <span class="fn">printf</span>(<span class="str">&quot;%d\t&quot;</span>, A[i][j]);
+        }
+        <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Addition of Two Matrices</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to read two matrices of the same order and find their sum.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> A[<span class="num">10</span>][<span class="num">10</span>], B[<span class="num">10</span>][<span class="num">10</span>], C[<span class="num">10</span>][<span class="num">10</span>], r, c, i, j;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of rows and columns: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %d&quot;</span>, &amp;r, &amp;c);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter the elements of matrix A:\n&quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; r; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; c; j++)
+        {
+            <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;A[i][j]);
+        }
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter the elements of matrix B:\n&quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; r; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; c; j++)
+        {
+            <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;B[i][j]);
+        }
+    }
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; r; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; c; j++)
+        {
+            C[i][j] = A[i][j] + B[i][j];
+        }
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Resultant matrix:\n&quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; r; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; c; j++)
+        {
+            <span class="fn">printf</span>(<span class="str">&quot;%d\t&quot;</span>, C[i][j]);
+        }
+        <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 3: Display Diagonal Elements</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to read a square matrix and display its main diagonal elements.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> A[<span class="num">10</span>][<span class="num">10</span>], n, i, j;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter the order n of the square matrix: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter the elements:\n&quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; n; j++)
+        {
+            <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;A[i][j]);
+        }
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Diagonal elements are: &quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="kw">for</span> (j = <span class="num">0</span>; j &lt; n; j++)
+        {
+            <span class="kw">if</span> (i == j)
+                <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, A[i][j]);
+        }
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp6"><div class="exp-head"><span class="no">Experiment 6</span><h2>Strings and String Operations</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A string in C is a sequence of characters stored in a character array and terminated by the null character &#x27;\0&#x27;. For example, &quot;HELLO&quot; is stored as H E L L O \0. String handling functions are available in the string.h header file.</p></div><div class="important"><span class="tag">Important</span><p>Declaration: char str[20]; can store up to 19 characters (last position is for &#x27;\0&#x27;). Read with scanf(&quot;%s&quot;, str); display with printf(&quot;%s&quot;, str);</p>
+<p>scanf(&quot;%s&quot;, str) reads only up to the first space (input &quot;Hello World&quot; reads only &quot;Hello&quot;).</p>
+<div class="scroll"><table><thead><tr><th>Function</th><th>Purpose</th><th>Syntax</th></tr></thead><tbody><tr><td>strlen()</td><td>Returns number of characters (excluding &#x27;\0&#x27;)</td><td>strlen(str);</td></tr><tr><td>strcpy()</td><td>Copies one string into another</td><td>strcpy(destination, source);</td></tr><tr><td>strcat()</td><td>Joins second string at the end of first</td><td>strcat(str1, str2);</td></tr><tr><td>strcmp()</td><td>Compares two strings (0 means equal)</td><td>strcmp(str1, str2);</td></tr></tbody></table></div></div><article class="prog"><h4>Program 1: Length and Copy of a String</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to find the length of a string using strlen() and copy the string using strcpy().</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+<span class="pre">#include &lt;string.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">char</span> str1[<span class="num">50</span>], str2[<span class="num">50</span>];
+    <span class="kw">int</span> len;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a string: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%s&quot;</span>, str1);
+
+    len = <span class="fn">strlen</span>(str1);
+    <span class="fn">strcpy</span>(str2, str1);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Length = %d\n&quot;</span>, len);
+    <span class="fn">printf</span>(<span class="str">&quot;Copied string = %s&quot;</span>, str2);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Concatenation and Comparison of Strings</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to concatenate two strings using strcat() and compare two strings using strcmp().</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+<span class="pre">#include &lt;string.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">char</span> str1[<span class="num">50</span>], str2[<span class="num">50</span>], str3[<span class="num">100</span>];
+    <span class="kw">int</span> result;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter first string: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%s&quot;</span>, str1);
+    <span class="fn">printf</span>(<span class="str">&quot;Enter second string: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%s&quot;</span>, str2);
+
+    <span class="fn">strcpy</span>(str3, str1);
+    <span class="fn">strcat</span>(str3, str2);
+    result = <span class="fn">strcmp</span>(str1, str2);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Concatenated string = %s\n&quot;</span>, str3);
+
+    <span class="kw">if</span> (result == <span class="num">0</span>)
+        <span class="fn">printf</span>(<span class="str">&quot;The two strings are equal&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;The two strings are not equal&quot;</span>);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp7"><div class="exp-head"><span class="no">Experiment 7</span><h2>User Defined Functions in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A function is a block of statements written to perform a specific task. Dividing a large program into smaller functions is called modular programming; it makes the program easier to understand, test and maintain, and reduces repetition of code.</p></div><div class="important"><span class="tag">Important</span><pre class="mini"><code>Declaration:  return_type function_name(parameter_list);      e.g.  int add(int, int);
+Definition:   return_type function_name(parameters) { ... }   e.g.  int add(int a, int b) { return a + b; }
+Call:         sum = add(10, 20);</code></pre>
+<p>Parameters are the variables in the function definition; arguments are the actual values passed in the call. A function that does not return a value uses the void return type.</p>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Parameters</th><th>Return Value</th></tr></thead><tbody><tr><td>1</td><td>No</td><td>No</td></tr><tr><td>2</td><td>Yes</td><td>No</td></tr><tr><td>3</td><td>No</td><td>Yes</td></tr><tr><td>4</td><td>Yes</td><td>Yes</td></tr></tbody></table></div></div><article class="prog"><h4>Program 1: Function with Parameters and Return Value</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to calculate the sum of two numbers using a user-defined function.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">add</span>(<span class="kw">int</span>, <span class="kw">int</span>);
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a, b, sum;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter two numbers: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %d&quot;</span>, &amp;a, &amp;b);
+
+    sum = <span class="fn">add</span>(a, b);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Sum = %d&quot;</span>, sum);
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="kw">int</span> <span class="fn">add</span>(<span class="kw">int</span> a, <span class="kw">int</span> b)
+{
+    <span class="kw">return</span> a + b;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Function with Parameters and Without Return Value</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to calculate and display the square of a number using a user-defined function.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">square</span>(<span class="kw">int</span>);
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> num;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;num);
+
+    <span class="fn">square</span>(num);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="kw">void</span> <span class="fn">square</span>(<span class="kw">int</span> n)
+{
+    <span class="fn">printf</span>(<span class="str">&quot;Square = %d&quot;</span>, n * n);
+}</code></pre></article>
+<article class="prog"><h4>Program 3: Function Without Parameters and Without Return Value</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to create a user-defined function that displays a message.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">display</span>();
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="fn">display</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="kw">void</span> <span class="fn">display</span>()
+{
+    <span class="fn">printf</span>(<span class="str">&quot;Hello&quot;</span>);
+}</code></pre></article></section>
+<section class="exp" id="exp8"><div class="exp-head"><span class="no">Experiment 8</span><h2>Parameter Passing in Functions in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>Values are passed to a function through parameters. In call by value, a copy of the value is passed, so changes inside the function do not affect the original variable. In call by reference, the address of the variable is passed and the function uses pointers to modify the original variable.</p></div><div class="important"><span class="tag">Important</span><pre class="mini"><code>Call by value:      void change(int x)  { x = 100; }
+Call by reference:  void change(int *x) { *x = 100; }</code></pre>
+<div class="scroll"><table><thead><tr><th>Call by Value</th><th>Call by Reference</th></tr></thead><tbody><tr><td>A copy of the value is passed.</td><td>Address of the variable is passed.</td></tr><tr><td>Changes do not affect the original variable.</td><td>Changes affect the original variable.</td></tr><tr><td>Pointers are not required.</td><td>Pointers are used.</td></tr><tr><td>Suitable when original data should not be changed.</td><td>Useful when the function needs to modify original data.</td></tr></tbody></table></div></div><article class="prog"><h4>Program 1: Call by Value</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to demonstrate call by value by changing the value of a variable inside a function.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">change</span>(<span class="kw">int</span> x)
+{
+    x = <span class="num">100</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;Inside function: x = %d\n&quot;</span>, x);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a = <span class="num">10</span>;
+
+    <span class="fn">change</span>(a);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Outside function: a = %d&quot;</span>, a);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Call by Reference</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to demonstrate call by reference by changing the value of a variable inside a function.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">change</span>(<span class="kw">int</span> *x)
+{
+    *x = <span class="num">100</span>;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a = <span class="num">10</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Before function call: a = %d\n&quot;</span>, a);
+
+    <span class="fn">change</span>(&amp;a);
+
+    <span class="fn">printf</span>(<span class="str">&quot;After function call: a = %d&quot;</span>, a);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp9"><div class="exp-head"><span class="no">Experiment 9</span><h2>Recursion in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>Recursion is a technique in which a function calls itself to solve a problem. A recursive function has two parts: a base condition, which specifies when the recursion should stop, and a recursive call, where the function calls itself with a smaller or simpler input. Without a proper base condition it keeps calling itself indefinitely.</p></div><div class="important"><span class="tag">Important</span><pre class="mini"><code>int fact(int n)
+{
+    if(n == 0)              // base condition
+        return 1;
+    else
+        return n * fact(n - 1);   // recursive call
+}</code></pre>
+<p>Limitation: recursive calls use additional memory, so excessive recursion can result in high memory usage.</p></div><article class="prog"><h4>Program 1: Factorial Using Recursion</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to calculate the factorial of a number using a recursive function.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">fact</span>(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n == <span class="num">0</span>)
+        <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">else</span>
+        <span class="kw">return</span> n * <span class="fn">fact</span>(n - <span class="num">1</span>);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter a number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Factorial = %d&quot;</span>, <span class="fn">fact</span>(n));
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Fibonacci Series Using Recursion</h4><div class="stmt"><b>Problem Statement</b><span>Write a C program to generate the Fibonacci series using a recursive function.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">fibonacci</span>(<span class="kw">int</span> n)
+{
+    <span class="kw">if</span> (n == <span class="num">0</span>)
+        <span class="kw">return</span> <span class="num">0</span>;
+    <span class="kw">else</span> <span class="kw">if</span> (n == <span class="num">1</span>)
+        <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">else</span>
+        <span class="kw">return</span> <span class="fn">fibonacci</span>(n - <span class="num">1</span>) + <span class="fn">fibonacci</span>(n - <span class="num">2</span>);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> n, i;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of terms: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, <span class="fn">fibonacci</span>(i));
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp10"><div class="exp-head"><span class="no">Experiment 10</span><h2>Storage Classes in C (static and register)</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A storage class specifies a variable&#x27;s scope (where it can be accessed), lifetime (how long it exists) and storage duration. A static local variable keeps its value between function calls; a register variable suggests that the variable be stored in a CPU register for faster access.</p></div><div class="important"><span class="tag">Important</span><p>static int count = 0; is initialized only once; the updated value is retained for later calls. register int i; can be used as a loop counter. In standard C, the address operator (&amp;) cannot be applied to a register variable.</p>
+<div class="scroll"><table><thead><tr><th>Property</th><th>static local variable</th><th>register variable</th></tr></thead><tbody><tr><td>Scope</td><td>Local block</td><td>Local block</td></tr><tr><td>Lifetime</td><td>Entire program execution</td><td>Block execution</td></tr><tr><td>Default initialization</td><td>Zero</td><td>Indeterminate</td></tr><tr><td>Retains value between function calls</td><td>Yes</td><td>No</td></tr><tr><td>Main purpose</td><td>Preserve values between calls</td><td>Suggest efficient access</td></tr></tbody></table></div></div><article class="prog"><h4>Program 1: Static Storage Class (static)</h4><div class="stmt"><b>Problem Statement</b><span>Define a function display() with a static integer variable x initialized to 10. Display x, increment it, and call display() three times from main() to observe that the value of x is retained between function calls.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">display</span>()
+{
+    <span class="kw">static</span> <span class="kw">int</span> x = <span class="num">10</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;x = %d\n&quot;</span>, x);
+    x++;
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="fn">display</span>();
+    <span class="fn">display</span>();
+    <span class="fn">display</span>();
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Register Storage Class (register)</h4><div class="stmt"><b>Problem Statement</b><span>Declare a register integer variable i and initialize an integer variable sum to 0. Repeat the loop for i from 1 to 5, adding i to sum. Display i and sum during each iteration and the final value of sum.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">register</span> <span class="kw">int</span> i;
+    <span class="kw">int</span> sum = <span class="num">0</span>;
+
+    <span class="kw">for</span> (i = <span class="num">1</span>; i &lt;= <span class="num">5</span>; i++)
+    {
+        sum = sum + i;
+        <span class="fn">printf</span>(<span class="str">&quot;i = %d, sum = %d\n&quot;</span>, i, sum);
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Final sum = %d&quot;</span>, sum);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp11"><div class="exp-head"><span class="no">Experiment 11</span><h2>Pointers in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A pointer is a variable that stores the memory address of another variable. The address-of operator &amp; returns the address of a variable, and the dereference operator * accesses the value at the address stored in a pointer.</p></div><div class="important"><span class="tag">Important</span><pre class="mini"><code>int a = 10;
+int *p = &amp;a;</code></pre>
+<p>Suppose the address of variable a is 2000.</p>
+<div class="scroll"><table><thead><tr><th>Expression</th><th>Meaning</th><th>Value</th></tr></thead><tbody><tr><td>a</td><td>Value of a</td><td>10</td></tr><tr><td>&amp;a</td><td>Address of a</td><td>2000</td></tr><tr><td>p</td><td>Address stored in p</td><td>2000</td></tr><tr><td>*p</td><td>Value at the address stored in p</td><td>10</td></tr></tbody></table></div></div><article class="prog"><h4>Program 1: Display the Address and Value of a Variable Using a Pointer</h4><div class="stmt"><b>Problem Statement</b><span>Declare an integer variable a and a pointer p, store the address of a in p, and display the value of a, the address of a (&amp;a), the address stored in p, and the value at that address (*p).</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a = <span class="num">10</span>;
+    <span class="kw">int</span> *p;
+
+    p = &amp;a;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Value of a = %d\n&quot;</span>, a);
+    <span class="fn">printf</span>(<span class="str">&quot;Address of a = %p\n&quot;</span>, &amp;a);
+    <span class="fn">printf</span>(<span class="str">&quot;Address stored in p = %p\n&quot;</span>, p);
+    <span class="fn">printf</span>(<span class="str">&quot;Value at address stored in p = %d&quot;</span>, *p);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Swap Two Numbers Using Pointers and a Function</h4><div class="stmt"><b>Problem Statement</b><span>Accept values for a and b, display them before swapping, call a swap function by passing the addresses of a and b, and display the values after swapping.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">void</span> <span class="fn">swap</span>(<span class="kw">int</span> *, <span class="kw">int</span> *);
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a, b;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter two numbers: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %d&quot;</span>, &amp;a, &amp;b);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Before swapping: a = %d, b = %d\n&quot;</span>, a, b);
+
+    <span class="fn">swap</span>(&amp;a, &amp;b);
+
+    <span class="fn">printf</span>(<span class="str">&quot;After swapping: a = %d, b = %d&quot;</span>, a, b);
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="kw">void</span> <span class="fn">swap</span>(<span class="kw">int</span> *p, <span class="kw">int</span> *q)
+{
+    <span class="kw">int</span> temp;
+
+    temp = *p;
+    *p = *q;
+    *q = temp;
+}</code></pre></article></section>
+<section class="exp" id="exp12"><div class="exp-head"><span class="no">Experiment 12</span><h2>Static and Dynamic Memory Allocation</h2></div><h3 class="label">Theory</h3><div class="theory"><p>In static memory allocation the memory size is fixed before the program runs (e.g. an array size given at declaration). Dynamic memory allocation allocates memory during program execution as required, using functions from the stdlib.h header file.</p></div><div class="important"><span class="tag">Important</span><pre class="mini"><code>int a[5];     // static memory allocation</code></pre>
+<div class="scroll"><table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td>malloc()</td><td>Allocates memory without initialization.</td></tr><tr><td>calloc()</td><td>Allocates memory and initializes it to zero.</td></tr><tr><td>realloc()</td><td>Changes the size of allocated memory.</td></tr><tr><td>free()</td><td>Releases allocated memory.</td></tr></tbody></table></div>
+<pre class="mini"><code>ptr = (int *)malloc(n * sizeof(int));
+ptr = (int *)calloc(n, sizeof(int));
+ptr = (int *)realloc(ptr, new_size * sizeof(int));
+free(ptr);</code></pre></div><article class="prog"><h4>Program 1: Static Memory Allocation</h4><div class="stmt"><b>Problem Statement</b><span>Declare an integer array of size 5, accept five elements and display the elements.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> a[<span class="num">5</span>], i;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter 5 elements: &quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++)
+    {
+        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;a[i]);
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;The elements are: &quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; <span class="num">5</span>; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, a[i]);
+    }
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Dynamic Memory Allocation</h4><div class="stmt"><b>Problem Statement</b><span>Accept the number of elements, allocate memory using malloc(), display initial values using calloc(), accept array elements, resize memory using realloc(), display the updated array and release memory using free().</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+<span class="pre">#include &lt;stdlib.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">int</span> *ptr, *zero;
+    <span class="kw">int</span> n, m, i;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter number of elements: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n);
+
+    ptr = (<span class="kw">int</span> *)<span class="fn">malloc</span>(n * <span class="kw">sizeof</span>(<span class="kw">int</span>));
+
+    zero = (<span class="kw">int</span> *)<span class="fn">calloc</span>(n, <span class="kw">sizeof</span>(<span class="kw">int</span>));
+    <span class="fn">printf</span>(<span class="str">&quot;Initial values using calloc(): &quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, zero[i]);
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter %d elements: &quot;</span>, n);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++)
+    {
+        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;ptr[i]);
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter new number of elements: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;m);
+
+    ptr = (<span class="kw">int</span> *)<span class="fn">realloc</span>(ptr, m * <span class="kw">sizeof</span>(<span class="kw">int</span>));
+
+    <span class="kw">for</span> (i = n; i &lt; m; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;Enter element %d: &quot;</span>, i + <span class="num">1</span>);
+        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;ptr[i]);
+    }
+
+    <span class="fn">printf</span>(<span class="str">&quot;Updated array: &quot;</span>);
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; m; i++)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, ptr[i]);
+    }
+
+    <span class="fn">free</span>(ptr);
+    <span class="fn">free</span>(zero);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp13"><div class="exp-head"><span class="no">Experiment 13</span><h2>Structures and Structure Pointers</h2></div><h3 class="label">Theory</h3><div class="theory"><p>A structure is a user-defined data type that groups different types of data under a single name. It is declared with the struct keyword and each variable inside it is a member. The dot (.) operator accesses members of a structure variable. A structure pointer stores the address of a structure, and the arrow (-&gt;) operator accesses members through it.</p></div><div class="important"><span class="tag">Important</span><pre class="mini"><code>struct Student
+{
+    int roll;
+    char name[30];
+    float marks;
+};</code></pre>
+<p>struct is the keyword, Student is the structure name (tag), and roll, name and marks are the members. A structure can be passed to a function by value (a copy; the original is not changed) or by address (changes affect the original structure).</p></div><article class="prog"><h4>Program 1: Structure Declaration and Accessing Members</h4><div class="stmt"><b>Problem Statement</b><span>Declare a structure named Student. Accept roll number, name and marks. Display student details using the dot operator.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">struct</span> Student
+{
+    <span class="kw">int</span> roll;
+    <span class="kw">char</span> name[<span class="num">30</span>];
+    <span class="kw">float</span> marks;
+};
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">struct</span> Student s;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter roll number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;s.roll);
+    <span class="fn">printf</span>(<span class="str">&quot;Enter name: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%s&quot;</span>, s.name);
+    <span class="fn">printf</span>(<span class="str">&quot;Enter marks: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%f&quot;</span>, &amp;s.marks);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Roll number = %d\n&quot;</span>, s.roll);
+    <span class="fn">printf</span>(<span class="str">&quot;Name = %s\n&quot;</span>, s.name);
+    <span class="fn">printf</span>(<span class="str">&quot;Marks = %f&quot;</span>, s.marks);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Passing Structure to Function and Using Structure Pointer</h4><div class="stmt"><b>Problem Statement</b><span>Declare a structure named Student. Accept student details. Pass the structure address to a function, receive it using a structure pointer, and display and modify the student marks using the arrow operator. Display updated marks.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">struct</span> Student
+{
+    <span class="kw">int</span> roll;
+    <span class="kw">char</span> name[<span class="num">30</span>];
+    <span class="kw">float</span> marks;
+};
+
+<span class="kw">void</span> <span class="fn">update</span>(<span class="kw">struct</span> Student *p)
+{
+    <span class="fn">printf</span>(<span class="str">&quot;Marks = %f\n&quot;</span>, p-&gt;marks);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter new marks: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%f&quot;</span>, &amp;p-&gt;marks);
+}
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">struct</span> Student s;
+
+    <span class="fn">printf</span>(<span class="str">&quot;Enter roll number: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;s.roll);
+    <span class="fn">printf</span>(<span class="str">&quot;Enter name: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%s&quot;</span>, s.name);
+    <span class="fn">printf</span>(<span class="str">&quot;Enter marks: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%f&quot;</span>, &amp;s.marks);
+
+    <span class="fn">update</span>(&amp;s);
+
+    <span class="fn">printf</span>(<span class="str">&quot;Updated marks = %f&quot;</span>, s.marks);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+<section class="exp" id="exp14"><div class="exp-head"><span class="no">Experiment 14</span><h2>File Handling in C</h2></div><h3 class="label">Theory</h3><div class="theory"><p>File handling is used to store data permanently in files. C provides file handling functions through the stdio.h header file. A file pointer is declared as FILE *fp;</p></div><div class="important"><span class="tag">Important</span><div class="scroll"><table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td>fopen()</td><td>Opens or creates a file.</td></tr><tr><td>fprintf()</td><td>Writes data into a file.</td></tr><tr><td>fscanf()</td><td>Reads formatted data.</td></tr><tr><td>fgets()</td><td>Reads a line from a file.</td></tr><tr><td>fclose()</td><td>Closes a file.</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Mode</th><th>Purpose</th></tr></thead><tbody><tr><td>&quot;r&quot;</td><td>Read</td></tr><tr><td>&quot;w&quot;</td><td>Write</td></tr><tr><td>&quot;a&quot;</td><td>Append</td></tr></tbody></table></div></div><article class="prog"><h4>Program 1: Create and Write Data into a File</h4><div class="stmt"><b>Problem Statement</b><span>Declare a file pointer, open a file in write mode, write data using fprintf() and close the file.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">FILE</span> *fp;
+
+    fp = <span class="fn">fopen</span>(<span class="str">&quot;data.txt&quot;</span>, <span class="str">&quot;w&quot;</span>);
+
+    <span class="fn">fprintf</span>(fp, <span class="str">&quot;Hello, this is file handling in C.\n&quot;</span>);
+
+    <span class="fn">fclose</span>(fp);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article>
+<article class="prog"><h4>Program 2: Read and Append Data to a File</h4><div class="stmt"><b>Problem Statement</b><span>Open the existing file in append mode, add additional data using fprintf(), close the file. Reopen the file in read mode, read and display its contents using fgets() and close the file.</span></div><pre><code><span class="pre">#include &lt;stdio.h&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>()
+{
+    <span class="kw">FILE</span> *fp;
+    <span class="kw">char</span> line[<span class="num">100</span>];
+
+    fp = <span class="fn">fopen</span>(<span class="str">&quot;data.txt&quot;</span>, <span class="str">&quot;a&quot;</span>);
+    <span class="fn">fprintf</span>(fp, <span class="str">&quot;This line is appended to the file.\n&quot;</span>);
+    <span class="fn">fclose</span>(fp);
+
+    fp = <span class="fn">fopen</span>(<span class="str">&quot;data.txt&quot;</span>, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">while</span> (<span class="fn">fgets</span>(line, <span class="num">100</span>, fp) != <span class="kw">NULL</span>)
+    {
+        <span class="fn">printf</span>(<span class="str">&quot;%s&quot;</span>, line);
+    }
+    <span class="fn">fclose</span>(fp);
+
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></article></section>
+</main>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  const act=document.querySelector('nav a.active'); if(act) act.scrollIntoView({block:'nearest',inline:'center'});}})},
+  {rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+</script>
+</body>
+</html>
